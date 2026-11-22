@@ -1,47 +1,62 @@
 # Who Are Ya? Backend
 
-Servidor de la aplicacion de adivinanzas de futbol Who Are Ya. Expone la informacion de jugadores, gestiona usuarios y ofrece una interfaz web sencilla para las tareas de administracion.
+REST API and administrative management interface for the football player guessing game *Who Are Ya?*.
 
-## Requisitos
+## Tech Stack
 
-- Node.js 18 o posterior
-- MongoDB
+- **Runtime & Framework:** Node.js 18+, Express
+- **Database & ODM:** MongoDB, Mongoose
+- **Authentication & Views:** bcryptjs, express-session, EJS
+- **HTTP & Utilities:** cors, dotenv, node-fetch
+- **Testing:** Node.js built-in test runner (`node --test`)
 
-Crea un archivo `.env` a partir de `.env.example` y completa la URL de conexion:
+## Architecture & Key Decisions
+
+- **RESTful Endpoints:** Serves public player data, daily player IDs, and validation endpoints for guess comparison.
+- **Admin Portal (`/admin`):** Session-authenticated views rendered via EJS for manual player curation, data verification, and league management.
+- **Database Seeding (`npm run seed`):** Automated import script parsing JSON datasets (`public/json/fullplayers25.json`) into indexed MongoDB collections.
+
+## Local Setup
+
+### Prerequisites
+
+- Node.js 18+
+- MongoDB instance (local or MongoDB Atlas)
+
+### Installation
+
+```bash
+git clone https://github.com/eneekoruiz/who-are-ya-backend.git
+cd who-are-ya-backend
+npm install
+```
+
+### Environment Configuration
+
+Create a `.env` file from `.env.example`:
 
 ```dotenv
 MONGODB_URI=mongodb://127.0.0.1:27017/who-are-ya
-SESSION_SECRET=replace-with-a-random-value
+SESSION_SECRET=your-random-session-secret
 PORT=3000
 ```
 
-## Ejecucion
+### Database Seeding & Execution
 
 ```bash
-npm ci
+# Seed initial player and team data into MongoDB
+npm run seed
+
+# Start server
 npm start
 ```
 
-El endpoint `GET /health` permite comprobar que el servidor esta respondiendo. La conexion a MongoDB debe completarse antes de que el servidor empiece a escuchar.
-
-Para cargar los datos incluidos en `public/json/fullplayers25.json`:
+### Verification
 
 ```bash
-npm run seed
+# Run tests
+npm test
+
+# Check health endpoint
+curl http://localhost:3000/health
 ```
-
-El comando de carga elimina primero las ligas, equipos y jugadores existentes en la base configurada.
-
-## Rutas principales
-
-- `/api/players`: consulta publica y operaciones de administracion autenticadas.
-- `/api/auth`: registro, inicio y cierre de sesion.
-- `/admin`: vistas de administracion protegidas.
-
-## Arquitectura
-
-Express aplica middleware comun y dirige cada solicitud a sus rutas y controladores. Los controladores usan modelos Mongoose para persistir en MongoDB; las vistas EJS de administracion reutilizan ese acceso y las sesiones protegen las operaciones que no son publicas.
-
-## Documentacion
-
-La [documentacion en DeepWiki](https://deepwiki.com/eneekoruiz/who-are-ya-backend) complementa este README con una vista del codigo y sus relaciones.

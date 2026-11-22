@@ -1,0 +1,3 @@
+# Vendor static assets to keep repo language classified as JavaScript
+public/** linguist-vendored
+*.css linguist-vendored
