@@ -1,29 +1,34 @@
-# Who Are Ya? Backend
+# Who Are Ya? Backend · API REST y Panel de Administración
 
-REST API and administrative management interface for the football player guessing game *Who Are Ya?*.
+API REST y panel de administración para el juego diario de adivinanza de futbolistas *Who Are Ya?*, desarrollado en Node.js, Express y MongoDB con vistas dinámicas EJS.
 
-## Tech Stack
+- **Documentación de arquitectura:** [DeepWiki - who-are-ya-backend](https://deepwiki.com/eneekoruiz/who-are-ya-backend)
 
-- **Runtime & Framework:** Node.js 18+, Express
-- **Database & ODM:** MongoDB, Mongoose
-- **Authentication & Views:** bcryptjs, express-session, EJS
-- **HTTP & Utilities:** cors, dotenv, node-fetch
-- **Testing:** Node.js built-in test runner (`node --test`)
+## Propósito y Valor Técnico
 
-## Architecture & Key Decisions
+Servidor de soporte para la aplicación web de juego diario, encargado de resolver la comparación de atributos de jugadores en tiempo real, almacenar historiales y ofrecer una interfaz web sencilla para la gestión de ligas, equipos y estadísticas.
 
-- **RESTful Endpoints:** Serves public player data, daily player IDs, and validation endpoints for guess comparison.
-- **Admin Portal (`/admin`):** Session-authenticated views rendered via EJS for manual player curation, data verification, and league management.
-- **Database Seeding (`npm run seed`):** Automated import script parsing JSON datasets (`public/json/fullplayers25.json`) into indexed MongoDB collections.
+- **Endpoints REST de Alto Rendimiento:** Rutas optimizadas para consulta pública de futbolistas (`/api/players`), obtención del identificador diario y validación de intentos con feedback de aciertos por categorías (nacionalidad, liga, equipo, posición y edad).
+- **Panel de Administración Protegido (`/admin`):** Interfaz web renderizada en servidor mediante plantillas EJS para la curación manual de bases de datos, verificación de jugadores retirados o transferidos y gestión de usuarios administradores.
+- **Autenticación por Sesión:** Registro, inicio y cierre de sesión protegidos mediante cookies de sesión HTTP (`express-session`) y hashing seguro de contraseñas con `bcryptjs`.
+- **Pipeline de Seeding Automatizado (`npm run seed`):** Script de carga masiva que lee datasets estructurados en JSON (`public/json/fullplayers25.json`), valida su esquema y puebla colecciones indexadas de MongoDB.
 
-## Local Setup
+## Stack Técnico
 
-### Prerequisites
+- **Entorno de Ejecución:** Node.js 18+, Express
+- **Base de Datos & ODM:** MongoDB, Mongoose
+- **Vistas & UI de Administración:** EJS (Embedded JavaScript), CSS
+- **Seguridad & Sesiones:** `bcryptjs`, `express-session`, `cors`, `dotenv`
+- **Testing:** Test runner nativo de Node.js (`node --test`)
+
+## Puesta en Marcha Local
+
+### Prerrequisitos
 
 - Node.js 18+
-- MongoDB instance (local or MongoDB Atlas)
+- Instancia local de MongoDB en ejecución o URI de MongoDB Atlas
 
-### Installation
+### Instalación
 
 ```bash
 git clone https://github.com/eneekoruiz/who-are-ya-backend.git
@@ -31,32 +36,32 @@ cd who-are-ya-backend
 npm install
 ```
 
-### Environment Configuration
+### Configuración del Entorno
 
-Create a `.env` file from `.env.example`:
+Crear un archivo `.env` en la raíz copiando `.env.example`:
 
 ```dotenv
 MONGODB_URI=mongodb://127.0.0.1:27017/who-are-ya
-SESSION_SECRET=your-random-session-secret
+SESSION_SECRET=tu-clave-secreta-para-sesiones
 PORT=3000
 ```
 
-### Database Seeding & Execution
+### Carga de Datos y Ejecución
 
 ```bash
-# Seed initial player and team data into MongoDB
+# Poblar la base de datos con el dataset inicial de jugadores
 npm run seed
 
-# Start server
+# Iniciar servidor
 npm start
 ```
 
-### Verification
+### Verificación
 
 ```bash
-# Run tests
-npm test
-
-# Check health endpoint
+# Comprobar endpoint de salud
 curl http://localhost:3000/health
+
+# Ejecutar suite de pruebas unitarias
+npm test
 ```
