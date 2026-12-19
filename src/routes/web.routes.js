@@ -1,5 +1,5 @@
 import express from 'express';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 
 import { isAuthenticated } from '../middleware/isAuthenticated.js';
@@ -18,7 +18,6 @@ router.get('/register', (req, res) => {
 
 // REGISTER (web)
 router.post('/register', async (req, res) => {
-  console.log('REGISTER BODY:', req.body);
 
   try {
     const { name, lastName, email, password } = req.body;
@@ -54,7 +53,6 @@ router.post('/register', async (req, res) => {
 
 // LOGIN (web)
 router.post('/login', async (req, res) => {
-  console.log('LOGIN BODY:', req.body);
 
   try {
     const { email, password } = req.body;
@@ -64,16 +62,13 @@ router.post('/login', async (req, res) => {
     }
 
     const user = await User.findOne({ email });
-    console.log('FOUND USER:', user);
 
     if (!user) {
       return res.render('login', { error: 'Invalid credentials (no user)' });
     }
 
-    console.log('HASHED PASSWORD:', user.password);
 
     const validPassword = await bcrypt.compare(password, user.password);
-    console.log('PASSWORD MATCH:', validPassword);
 
     if (!validPassword) {
       return res.render('login', { error: 'Invalid credentials (bad password)' });
@@ -85,7 +80,6 @@ router.post('/login', async (req, res) => {
       email: user.email
     };
 
-    console.log('SESSION SET:', req.session.user);
 
     res.redirect('/admin');
   } catch (err) {
