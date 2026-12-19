@@ -106,7 +106,7 @@ let setupRows = function (game, status) {
 
     function setContent(guess) {
         return [
-            `<img src="./images/flags/${guess.nationality.toLowerCase()}.svg" alt="" style="width: 60%;">`,
+            `<img src="./images/flags/${encodeURIComponent(guess.nationality.replace(/ /g, "_"))}.svg" alt="" style="width: 60%;">`,
             `<img src="./images/leagues/${leagueToFlag(guess.leagueId)}.png" alt="" style="width: 60%;">`,
             `<img src="./images/team_logos/${guess.teamId}.png" alt="" style="width: 60%;">`,
             `${guess.position}`,
