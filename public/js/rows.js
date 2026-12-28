@@ -123,7 +123,7 @@ let setupRows = function (game, status) {
         const widthPercent = (100 / content.length).toFixed(4) + '%';
         for (let j = 0; j < content.length; j++) {
             s = "".concat(((j + 1) * delay).toString(), "ms")
-            fragments += `<div class="shrink-0 flex justify-center" style="flex: 0 0 ${widthPercent};">
+            fragments += `<div class="shrink-0 flex justify-center" style="flex: 0 0 ${widthPercent}; min-width: 0;">
                             <div class="mx-1 overflow-hidden w-full max-w-2 shadowed font-bold text-xl flex aspect-square rounded-full justify-center items-center bg-slate-400 text-white ${check(attribs[j], guess[attribs[j]]) == 'correct' ? 'bg-green-500' : ''} opacity-0 fadeInDown" style="max-width: 60px; animation-delay: ${s};">
                                 ${content[j]}
                                 ${check(attribs[j], guess[attribs[j]]) == 'higher' ? higher : ''}
