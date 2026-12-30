@@ -13,4 +13,7 @@ const connectDB = async () => {
     }
 };
 
+/** A paused cluster can take days to come back: ask again after 15 s, then 30, 60… and every 5 minutes from there. */
+export const retryDelay = (attempt) => Math.min(15_000 * 2 ** attempt, 5 * 60_000);
+
 export default connectDB;

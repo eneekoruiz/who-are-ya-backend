@@ -4,6 +4,13 @@ import League from '../models/League.js';
 import Player from '../models/Player.js';
 const router = express.Router();
 import { isAuthenticated, isAdmin } from '../middleware/auth.middleware.js';
+import { remembered } from '../utils/memory.js';
+
+/** What the player forms offer to choose from. */
+const choices = () => remembered('choices', () => Promise.all([
+  Team.find().select('name').lean(),
+  League.find().select('name').lean(),
+]));
 
 router.use(isAuthenticated, isAdmin);
 
@@ -20,8 +27,7 @@ router.get('/players', (req, res) => {
 // Jokalariak sortu
 router.get('/players/new', async (req, res) => {
   try {
-    const teams = await Team.find();
-    const leagues = await League.find();
+    const [teams, leagues] = await choices();
 
     res.render('admin/players/new', { teams, leagues });
   } catch (error) {
@@ -33,12 +39,10 @@ router.get('/players/new', async (req, res) => {
 // Jokalariak editatu
 router.get('/players/edit/:id', async (req, res) => {
   try {
-    const player = await Player.findById(req.params.id)
-      .populate('teamId')
-      .populate('leagueId');
-
-    const teams = await Team.find();
-    const leagues = await League.find();
+    const [player, [teams, leagues]] = await Promise.all([
+      Player.findById(req.params.id).populate('teamId', '_id').populate('leagueId', '_id'),
+      choices(),
+    ]);
 
     if (!player) {
       return res.status(404).send('Player not found');
