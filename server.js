@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import app from './src/app.js';
+import { retryDelay } from './src/config/database.js';
 
 const PORT = process.env.PORT || 3000;
 
@@ -11,9 +12,7 @@ const PORT = process.env.PORT || 3000;
 // the admin panel and auth need it, and they answer 503 until it is up.
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
-const RETRY_MS = 15_000;
-
-async function connect() {
+async function connect(attempt = 0) {
   if (!process.env.MONGODB_URI) {
     console.error('MONGODB_URI is not set: admin and auth stay disabled.');
     return;
@@ -24,8 +23,9 @@ async function connect() {
     });
     console.log('MongoDB connected');
   } catch (err) {
-    console.error(`DB connection error, retrying in ${RETRY_MS / 1000}s:`, err.message);
-    setTimeout(connect, RETRY_MS);
+    const wait = retryDelay(attempt);
+    console.error(`DB connection error, retrying in ${wait / 1000}s:`, err.message);
+    setTimeout(connect, wait, attempt + 1);
   }
 }
 
